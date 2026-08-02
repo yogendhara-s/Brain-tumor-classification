@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brain Tumor Detection</title>
+    <style>
+        body { font-family: Arial; text-align: center; background-color: #f8f8f8; }
+        h1 { color: #2c3e50; }
+        .card { background: white; padding: 20px; margin: 20px auto; width: 50%; border-radius: 10px; box-shadow: 0px 2px 8px gray; }
+        img { max-width: 300px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>🧠 Brain Tumor Classification using Explainable AI (SHAP)</h1>
+    <div class="card">
+        <form method="post" enctype="multipart/form-data">
+            <input type="file" name="image" required><br><br>
+            <button type="submit">Predict Tumor</button>
+        </form>
+    </div>
+
+    {% if prediction %}
+    <div class="card">
+        <h2>{{ prediction }}</h2>
+        <img src="{{ image_path }}" alt="Uploaded Image"><br><br>
+        <img src="{{ shap_plot }}" alt="SHAP Plot"><br><br>
+        <h3>📊 Model Performance</h3>
+        <p>Accuracy: {{ accuracy }}</p>
+        <p>F1 Score: {{ f1 }}</p>
+        <p>Precision: {{ precision }}</p>
+        <p>Recall: {{ recall }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
